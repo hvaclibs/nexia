@@ -14,6 +14,7 @@ from .const import (
     HUMIDITY_MAX,
     HUMIDITY_MIN,
 )
+from .runtime_history import RuntimeHistory, RuntimeHistoryReport
 from .util import find_dict_with_keyvalue_in_json, find_humidity_setpoint, is_number
 from .zone import NexiaThermostatZone, make_zone_id
 
@@ -255,6 +256,12 @@ class NexiaThermostat:
         """
         return bool(self.get_thermostat_settings_key_or_none("humidify"))
 
+    def has_runtime_history(self) -> bool:
+        """Indication of whether the thermostat offers runtime history reports.
+        :return: bool.
+        """
+        return bool(self._get_runtime_history_actions())
+
     ########################################################################
     # System Attributes
 
@@ -475,6 +482,33 @@ class NexiaThermostat:
         if not air_cleaner_setting:
             return None
         return air_cleaner_setting["current_value"]
+
+    async def get_runtime_history(
+        self, report: RuntimeHistoryReport = RuntimeHistoryReport.DAILY
+    ) -> RuntimeHistory:
+        """Fetch a runtime history report: equipment runtime in hours per
+        stage (``cool``, ``cool_stage2``, ``heat``, ``heat_aux``, ...) for
+        each recent day or month, with the outdoor and indoor conditions the
+        report carries alongside.
+
+        The current period is included and is not final until it ends.
+        :param report: RuntimeHistoryReport.DAILY or RuntimeHistoryReport.MONTHLY
+        :return: RuntimeHistory.
+        """
+        actions = self._get_runtime_history_actions()
+        if not actions or not (action := actions.get(report.value)):
+            raise RuntimeError(
+                f"This thermostat does not offer the {report.name.lower()} "
+                "runtime history report."
+            )
+        async with await self._nexia_home._get_url(action["href"]) as response:  # noqa: SLF001
+            return RuntimeHistory.from_json((await response.json())["result"])
+
+    def _get_runtime_history_actions(self) -> dict[str, dict[str, str]] | None:
+        feature = self._get_thermostat_features_key_or_none("runtime_history")
+        if not feature:
+            return None
+        return feature.get("actions")
 
     ########################################################################
     # System Universal Set Methods
