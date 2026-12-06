@@ -1,0 +1,181 @@
+{
+  "success": true,
+  "error": null,
+  "result": {
+    "type": "runtime_history",
+    "chart": {
+      "chart": {
+        "type": "column"
+      },
+      "title": {
+        "text": ""
+      },
+      "subtitle": {
+        "text": "Monthly History"
+      },
+      "colors": [
+        "#f29888",
+        "#f17130",
+        "#9f2d26",
+        "#fdc152",
+        "#f69638",
+        "#8acadc",
+        "#184c8e"
+      ],
+      "series": [
+        {
+          "name": "Stage 3 Heat",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat_stage3"
+        },
+        {
+          "name": "Stage 2 Heat",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat_stage2"
+        },
+        {
+          "name": "Heat",
+          "data": [0, 0.1, 8.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat"
+        },
+        {
+          "name": "Stage 2 Aux Heat",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat_aux_stage2"
+        },
+        {
+          "name": "Aux Heat",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat_aux"
+        },
+        {
+          "name": "Stage 2 Cool",
+          "data": [
+            0, 0, 0, 0, 0.5, 1.2, 7.6, 63.8, 153.7, 183.5, 55.9, 10.6, 0.1, 0
+          ],
+          "stack": "cool",
+          "state": "cool_stage2"
+        },
+        {
+          "name": "Cool",
+          "data": [
+            85.3, 29.4, 11.4, 36.4, 176.4, 169.3, 346.1, 441.6, 465.9, 469.9,
+            466.6, 318.8, 122.6, 14.1
+          ],
+          "stack": "cool",
+          "state": "cool"
+        }
+      ],
+      "xAxis": {
+        "categories": [
+          "Nov",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "labels": {
+          "rotation": -45
+        }
+      },
+      "yAxis": {
+        "allowDecimals": false,
+        "min": 0,
+        "max": null,
+        "tickInternval": null,
+        "title": {
+          "text": "Runtime (Hours)"
+        }
+      },
+      "legend": {
+        "layout": "vertical",
+        "align": "center",
+        "floating": false,
+        "shadow": false,
+        "itemStyle": {
+          "fontSize": "1em"
+        }
+      },
+      "tooltip": {
+        "shared": true,
+        "borderColor": "#000000"
+      },
+      "credits": {
+        "enabled": false
+      },
+      "plotOptions": {
+        "column": {
+          "stacking": "normal"
+        },
+        "series": {
+          "shadow": false
+        }
+      }
+    },
+    "table": {
+      "headings": [
+        "Nov",
+        "Dec",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "series": [
+        {
+          "name": "Outdoor High Temp.",
+          "data": [80, 75, 72, 79, 93, 87, 94, 106, 108, 109, 101, 91, 77, 71],
+          "stack": null,
+          "state": "outdoor_high_temperature"
+        },
+        {
+          "name": "Outdoor Low Temp.",
+          "data": [56, 49, 48, 52, "-", 60, 66, 76, 86, 86, 79, 69, 55, 52],
+          "stack": null,
+          "state": "outdoor_low_temperature"
+        },
+        {
+          "name": "Avg Indoor Temp.",
+          "data": [77, 76, 75, 76, 76, 76, 73, 74, 73, 73, 73, 75, 75, 75],
+          "stack": null,
+          "state": "average_indoor_temperature"
+        },
+        {
+          "name": "Avg Indoor Humidity",
+          "data": [39, 34, 31, 30, 32, 31, 34, 36, 46, 51, 49, 43, 41, 43],
+          "stack": null,
+          "state": "average_indoor_humidity"
+        },
+        {
+          "name": "Fan Only Runtime",
+          "data": [84.1, 223, 231.1, 148.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": null,
+          "state": "fan_only"
+        }
+      ]
+    },
+    "show_monthly_runtime_history": true
+  }
+}

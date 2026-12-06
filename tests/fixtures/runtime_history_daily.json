@@ -1,0 +1,166 @@
+{
+  "success": true,
+  "error": null,
+  "result": {
+    "type": "runtime_history",
+    "chart": {
+      "chart": {
+        "type": "column"
+      },
+      "title": {
+        "text": ""
+      },
+      "subtitle": {
+        "text": "Daily History"
+      },
+      "colors": [
+        "#f29888",
+        "#f17130",
+        "#9f2d26",
+        "#fdc152",
+        "#f69638",
+        "#8acadc",
+        "#184c8e"
+      ],
+      "series": [
+        {
+          "name": "Stage 3 Heat",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat_stage3"
+        },
+        {
+          "name": "Stage 2 Heat",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat_stage2"
+        },
+        {
+          "name": "Heat",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat"
+        },
+        {
+          "name": "Stage 2 Aux Heat",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat_aux_stage2"
+        },
+        {
+          "name": "Aux Heat",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "heat",
+          "state": "heat_aux"
+        },
+        {
+          "name": "Stage 2 Cool",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": "cool",
+          "state": "cool_stage2"
+        },
+        {
+          "name": "Cool",
+          "data": [3.4, 4.8, 1.4, 4.6, 2, 2.7, 3.1, 1.7, 0],
+          "stack": "cool",
+          "state": "cool"
+        }
+      ],
+      "xAxis": {
+        "categories": [
+          "Saturday",
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "labels": {
+          "rotation": -45
+        }
+      },
+      "yAxis": {
+        "allowDecimals": false,
+        "min": 0,
+        "max": 5,
+        "tickInternval": 5,
+        "title": {
+          "text": "Runtime (Hours)"
+        }
+      },
+      "legend": {
+        "layout": "vertical",
+        "align": "center",
+        "floating": false,
+        "shadow": false,
+        "itemStyle": {
+          "fontSize": "1em"
+        }
+      },
+      "tooltip": {
+        "shared": true,
+        "borderColor": "#000000"
+      },
+      "credits": {
+        "enabled": false
+      },
+      "plotOptions": {
+        "column": {
+          "stacking": "normal"
+        },
+        "series": {
+          "shadow": false
+        }
+      }
+    },
+    "table": {
+      "headings": [
+        "Sat",
+        "Sun",
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "series": [
+        {
+          "name": "Outdoor High Temp.",
+          "data": [80, 81, 78, 78, 69, 72, 71, 66, 64],
+          "stack": null,
+          "state": "outdoor_high_temperature"
+        },
+        {
+          "name": "Outdoor Low Temp.",
+          "data": [49, 52, 50, 56, 56, 51, 56, 45, 42],
+          "stack": null,
+          "state": "outdoor_low_temperature"
+        },
+        {
+          "name": "Avg Indoor Temp.",
+          "data": [75, 74, 75, 75, 75, 75, 75, 75, 75],
+          "stack": null,
+          "state": "average_indoor_temperature"
+        },
+        {
+          "name": "Avg Indoor Humidity",
+          "data": [37, 39, 38, 44, 45, 44, 45, 40, 39],
+          "stack": null,
+          "state": "average_indoor_humidity"
+        },
+        {
+          "name": "Fan Only Runtime",
+          "data": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "stack": null,
+          "state": "fan_only"
+        }
+      ]
+    },
+    "show_monthly_runtime_history": true
+  }
+}

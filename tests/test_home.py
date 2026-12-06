@@ -21,6 +21,7 @@ from nexia.home import (
     extract_children_from_devices_json,
 )
 from nexia.roomiq import NexiaRoomIQHarmonizer
+from nexia.runtime_history import RuntimeHistoryReport
 from nexia.thermostat import NexiaThermostat, clamp_to_predefined_values
 from nexia.util import SingleShot, find_dict_with_keyvalue_in_json
 from nexia.zone import NexiaThermostatZone
@@ -2529,3 +2530,87 @@ async def test_check_heat_cool_setpoints_accepts_in_range(
     zone.check_heat_cool_setpoints(heat_temperature=69, cool_temperature=78)
     # Boundary values (exactly at the limits) are allowed.
     zone.check_heat_cool_setpoints(heat_temperature=55, cool_temperature=99)
+
+
+async def test_runtime_history_daily(
+    aiohttp_session: aiohttp.ClientSession, mock_aioresponse: aiointercept
+) -> None:
+    """Test fetching and parsing the daily runtime history report."""
+    nexia = NexiaHome(aiohttp_session)
+    nexia.update_from_json(json.loads(await load_fixture("xl824.json")))
+    thermostat = nexia.get_thermostat_by_id(1841910)
+    assert thermostat.has_runtime_history() is True
+
+    mock_aioresponse.get(
+        "https://www.mynexia.com/mobile/runtime_history/1841910?report_type=daily",
+        body=await load_fixture("runtime_history_daily.json"),
+    )
+    history = await thermostat.get_runtime_history()
+
+    assert history.labels == [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+    ]
+    assert list(history.runtime) == [
+        "heat_stage3",
+        "heat_stage2",
+        "heat",
+        "heat_aux_stage2",
+        "heat_aux",
+        "cool_stage2",
+        "cool",
+    ]
+    cool = history.runtime["cool"]
+    assert cool.name == "Cool"
+    assert cool.values == [3.4, 4.8, 1.4, 4.6, 2.0, 2.7, 3.1, 1.7, 0.0]
+    assert history.runtime["cool_stage2"].values == [0.0] * 9
+    assert list(history.conditions) == [
+        "outdoor_high_temperature",
+        "outdoor_low_temperature",
+        "average_indoor_temperature",
+        "average_indoor_humidity",
+        "fan_only",
+    ]
+    assert history.conditions["outdoor_high_temperature"].values[0] == 80.0
+    for series in (*history.runtime.values(), *history.conditions.values()):
+        assert len(series.values) == len(history.labels)
+
+
+async def test_runtime_history_monthly(
+    aiohttp_session: aiohttp.ClientSession, mock_aioresponse: aiointercept
+) -> None:
+    """Test the monthly report, including a missing value sent as "-"."""
+    nexia = NexiaHome(aiohttp_session)
+    nexia.update_from_json(json.loads(await load_fixture("xl824.json")))
+    thermostat = nexia.get_thermostat_by_id(1841910)
+
+    mock_aioresponse.get(
+        "https://www.mynexia.com/mobile/runtime_history/1841910?report_type=monthly",
+        body=await load_fixture("runtime_history_monthly.json"),
+    )
+    history = await thermostat.get_runtime_history(RuntimeHistoryReport.MONTHLY)
+
+    assert history.labels[:3] == ["Nov", "Dec", "Jan"]
+    assert len(history.labels) == 14
+    assert history.runtime["cool_stage2"].values[9] == 183.5
+    assert history.runtime["heat"].values[2] == 8.2
+    assert history.conditions["outdoor_low_temperature"].values[4] is None
+
+
+async def test_runtime_history_unsupported(
+    aiohttp_session: aiohttp.ClientSession,
+) -> None:
+    """Test a thermostat without runtime history."""
+    nexia = NexiaHome(aiohttp_session)
+    nexia.update_from_json(json.loads(await load_fixture("ux360.json")))
+    thermostat = nexia.get_thermostat_by_id("123456")
+    assert thermostat.has_runtime_history() is False
+    with pytest.raises(RuntimeError, match="daily runtime history"):
+        await thermostat.get_runtime_history()
